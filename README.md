@@ -80,4 +80,4 @@ python -m http.server 8000
 
 ## 许可
 
-[MIT](LICENSE) © GitHub 图文入门 contributors
+[MIT](LICENSE) © 2026 LiuDan_Zhu
