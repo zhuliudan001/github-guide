@@ -24,6 +24,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Strip raw markdown from Pages artifact
+        run: rm -f README.md docs/*.md
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
