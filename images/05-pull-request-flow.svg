@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="c5-title c5-desc">
+  <title id="c5-title">Pull Request 的完整流程</title>
+  <desc id="c5-desc">手绘示意图：六个步骤卡片依次是 Fork、建分支、提交并推送、发起 PR、审查 Review、合并 Merge，第二步到第六步用箭头蛇形连接。</desc>
+
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#E4EBF3" stroke-width="1"/>
+    </pattern>
+    <filter id="wobble" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="18" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrow-ink" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#1F2328" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="560" fill="#FBF8F0"/>
+  <rect width="960" height="560" fill="url(#grid)"/>
+  <rect x="14" y="14" width="932" height="532" rx="20" fill="none" stroke="#1F2328" stroke-width="2.5" filter="url(#wobble)"/>
+
+  <!-- header -->
+  <g filter="url(#wobble)">
+    <rect x="40" y="26" width="88" height="32" rx="16" fill="#FFE45C" stroke="#1F2328" stroke-width="2.5"/>
+  </g>
+  <text x="84" y="48" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="17" font-weight="bold" fill="#1F2328">第 5 章</text>
+  <text x="144" y="52" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="31" font-weight="bold" fill="#1F2328">Pull Request：从 Fork 到 Merge 的六步</text>
+  <path d="M40 78 H920" fill="none" stroke="#1F2328" stroke-width="1.8" stroke-dasharray="2 8" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- cat -->
+  <g transform="translate(890,52) scale(0.5)" filter="url(#wobble)">
+    <path d="M-30 -14 L-28 -42 L-8 -24" fill="#FFFDF8" stroke="#1F2328" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M30 -14 L28 -42 L8 -24" fill="#FFFDF8" stroke="#1F2328" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-34 -6 C-34 -34 34 -34 34 -6 C34 22 18 34 0 34 C-18 34 -34 22 -34 -6 Z" fill="#FFFDF8" stroke="#1F2328" stroke-width="4"/>
+    <circle cx="-12" cy="-2" r="3.6" fill="#1F2328"/>
+    <circle cx="12" cy="-2" r="3.6" fill="#1F2328"/>
+    <path d="M-7 8 Q-3.5 12 0 8 Q3.5 12 7 8" fill="none" stroke="#1F2328" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- row 1 cards -->
+  <g filter="url(#wobble)">
+    <rect x="44" y="108" width="268" height="154" rx="12" fill="#FFF3B0" stroke="#1F2328" stroke-width="2.8"/>
+    <circle cx="80" cy="144" r="19" fill="#FFFDF8" stroke="#1F2328" stroke-width="2.8"/>
+    <rect x="346" y="108" width="268" height="154" rx="12" fill="#DDF4FF" stroke="#1F2328" stroke-width="2.8"/>
+    <circle cx="382" cy="144" r="19" fill="#FFFDF8" stroke="#1F2328" stroke-width="2.8"/>
+    <rect x="648" y="108" width="268" height="154" rx="12" fill="#DAFBE1" stroke="#1F2328" stroke-width="2.8"/>
+    <circle cx="684" cy="144" r="19" fill="#FFFDF8" stroke="#1F2328" stroke-width="2.8"/>
+  </g>
+  <g font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="21" font-weight="bold" fill="#1F2328" text-anchor="middle">
+    <text x="80" y="151">1</text>
+    <text x="382" y="151">2</text>
+    <text x="684" y="151">3</text>
+  </g>
+  <g font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" fill="#1F2328">
+    <text x="112" y="151" font-size="19" font-weight="bold">Fork（没有写权限时）</text>
+    <text x="64" y="196" font-size="15">把别人的仓库复制一份</text>
+    <text x="64" y="220" font-size="15">到自己账号下</text>
+    <text x="64" y="246" font-size="15" font-weight="bold" fill="#BC4C00">→ 点右上角 Fork 按钮</text>
+
+    <text x="414" y="152" font-size="22" font-weight="bold">建分支</text>
+    <text x="366" y="194" font-size="15">在本地开一条新分支</text>
+  </g>
+  <g filter="url(#wobble)">
+    <rect x="362" y="206" width="236" height="30" rx="7" fill="#FFFDF8" stroke="#1F2328" stroke-width="2"/>
+  </g>
+  <text x="480" y="226" text-anchor="middle" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="14" font-weight="bold" fill="#0969DA">git switch -c fix/typo</text>
+  <text x="366" y="252" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="14" fill="#4A5259">所有改动都在分支上做</text>
+
+  <text x="716" y="152" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="22" font-weight="bold" fill="#1F2328">提交并推送</text>
+  <g font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="14" fill="#1F2328">
+    <text x="668" y="192">$ git add .</text>
+    <text x="668" y="216">$ git commit -m "修复错别字"</text>
+    <text x="668" y="240" fill="#0969DA" font-weight="bold">$ git push -u origin fix/typo</text>
+  </g>
+
+  <!-- row 2 cards -->
+  <g filter="url(#wobble)">
+    <rect x="648" y="336" width="268" height="154" rx="12" fill="#FFE45C" stroke="#1F2328" stroke-width="3.2"/>
+    <circle cx="684" cy="372" r="19" fill="#FFFDF8" stroke="#1F2328" stroke-width="2.8"/>
+    <rect x="346" y="336" width="268" height="154" rx="12" fill="#FBEFFF" stroke="#1F2328" stroke-width="2.8"/>
+    <circle cx="382" cy="372" r="19" fill="#FFFDF8" stroke="#1F2328" stroke-width="2.8"/>
+    <rect x="44" y="336" width="268" height="154" rx="12" fill="#FFF1E5" stroke="#1F2328" stroke-width="2.8"/>
+    <circle cx="80" cy="372" r="19" fill="#FFFDF8" stroke="#1F2328" stroke-width="2.8"/>
+  </g>
+  <g font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="21" font-weight="bold" fill="#1F2328" text-anchor="middle">
+    <text x="684" y="379">4</text>
+    <text x="382" y="379">5</text>
+    <text x="80" y="379">6</text>
+  </g>
+  <text x="716" y="379" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="20" font-weight="bold" fill="#1F2328">发起 PR（关键一步）</text>
+  <g font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="14" fill="#1F2328">
+    <text x="668" y="416">推送后网页出现黄色按钮</text>
+    <text x="668" y="442" font-size="14.5" font-weight="bold" fill="#0969DA">Compare &amp; pull request</text>
+    <text x="668" y="468">写清标题和说明，点创建</text>
+  </g>
+
+  <text x="414" y="380" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="22" font-weight="bold" fill="#1F2328">审查 Review</text>
+  <g font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="14" fill="#1F2328">
+    <text x="366" y="416">Files changed 里逐行评论</text>
+    <text x="366" y="440">评论 · 批准 · 请求修改</text>
+    <text x="366" y="464">继续提交，PR 自动更新</text>
+  </g>
+
+  <text x="112" y="380" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="22" font-weight="bold" fill="#1F2328">合并 Merge</text>
+  <g font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="14" fill="#1F2328">
+    <text x="64" y="416">点 Merge pull request</text>
+    <text x="64" y="440">可选 Squash / Rebase 方式</text>
+    <text x="64" y="464">合并后点 Delete branch</text>
+  </g>
+
+  <!-- arrows -->
+  <path d="M316 185 L340 185" fill="none" stroke="#1F2328" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+  <path d="M618 185 L642 185" fill="none" stroke="#1F2328" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+  <path d="M782 266 C 782 304 742 308 694 308 L 268 308 C 204 308 182 304 182 330" fill="none" stroke="#1F2328" stroke-width="2.8" stroke-dasharray="9 8" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+  <g filter="url(#wobble)">
+    <rect x="430" y="291" width="104" height="32" rx="16" fill="#FFFDF8" stroke="#1F2328" stroke-width="2.2"/>
+  </g>
+  <text x="482" y="313" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="15" font-weight="bold" fill="#1F2328">接着往下</text>
+  <path d="M644 412 L622 412" fill="none" stroke="#1F2328" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+  <path d="M342 412 L320 412" fill="none" stroke="#1F2328" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+</svg>

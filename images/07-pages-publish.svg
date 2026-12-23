@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="c7-title c7-desc">
+  <title id="c7-title">GitHub Pages 发布流程</title>
+  <desc id="c7-desc">手绘示意图：左边是仓库里的静态文件，中间是 Settings 里的 Pages 设置，右边是发布成功后的浏览器页面；下方写着 GitHub Pages 的网址规则。</desc>
+
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#E4EBF3" stroke-width="1"/>
+    </pattern>
+    <filter id="wobble" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="24" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrow-ink" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#1F2328" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="560" fill="#FBF8F0"/>
+  <rect width="960" height="560" fill="url(#grid)"/>
+  <rect x="14" y="14" width="932" height="532" rx="20" fill="none" stroke="#1F2328" stroke-width="2.5" filter="url(#wobble)"/>
+
+  <!-- header -->
+  <g filter="url(#wobble)">
+    <rect x="40" y="26" width="88" height="32" rx="16" fill="#FFE45C" stroke="#1F2328" stroke-width="2.5"/>
+  </g>
+  <text x="84" y="48" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="17" font-weight="bold" fill="#1F2328">第 7 章</text>
+  <text x="144" y="52" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="31" font-weight="bold" fill="#1F2328">GitHub Pages：三步把仓库变成网站</text>
+  <path d="M40 78 H920" fill="none" stroke="#1F2328" stroke-width="1.8" stroke-dasharray="2 8" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- repo box -->
+  <g filter="url(#wobble)">
+    <rect x="44" y="130" width="224" height="260" rx="14" fill="#FFFDF8" stroke="#1F2328" stroke-width="3"/>
+    <rect x="60" y="118" width="100" height="28" rx="14" fill="#FFE45C" stroke="#1F2328" stroke-width="2.4"/>
+    <rect x="60" y="172" width="13" height="15" rx="3" fill="#FFE45C" stroke="#1F2328" stroke-width="1.8"/>
+    <path d="M60 218 h14 l4 4 v11 h-18 z" fill="#FFE45C" stroke="#1F2328" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M60 250 h14 l4 4 v11 h-18 z" fill="#FFE45C" stroke="#1F2328" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="60" y="280" width="13" height="15" rx="3" fill="#DDF4FF" stroke="#1F2328" stroke-width="1.8"/>
+    <rect x="60" y="310" width="13" height="15" rx="3" fill="#F6F8FA" stroke="#1F2328" stroke-width="1.8"/>
+  </g>
+  <text x="112" y="137" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="15" font-weight="bold" fill="#1F2328">你的仓库</text>
+  <path d="M66 183 Q 120 177 172 183" fill="none" stroke="#FFE45C" stroke-width="20" stroke-linecap="round" opacity="0.9"/>
+  <g font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" fill="#1F2328">
+    <text x="82" y="187" font-weight="bold">index.html</text>
+    <text x="82" y="232">docs/</text>
+    <text x="82" y="264">images/</text>
+    <text x="82" y="294">README.md</text>
+    <text x="82" y="324">.nojekyll</text>
+  </g>
+  <text x="60" y="358" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="14" font-weight="bold" fill="#1F2328">index.html 就是网站首页</text>
+  <text x="60" y="378" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="12" fill="#4A5259">静态文件：HTML、CSS、图片、JS</text>
+
+  <!-- arrow -->
+  <path d="M272 262 L328 262" fill="none" stroke="#1F2328" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+
+  <!-- settings card -->
+  <g filter="url(#wobble)">
+    <rect x="336" y="130" width="268" height="260" rx="14" fill="#FFFDF8" stroke="#1F2328" stroke-width="3"/>
+    <rect x="356" y="206" width="228" height="34" rx="8" fill="#FFFFFF" stroke="#1F2328" stroke-width="2.2"/>
+    <rect x="356" y="272" width="228" height="34" rx="8" fill="#FFFFFF" stroke="#1F2328" stroke-width="2.2"/>
+    <rect x="490" y="326" width="94" height="32" rx="8" fill="#1F883D" stroke="#1F2328" stroke-width="2.4"/>
+    <circle cx="582" cy="150" r="10" fill="#F6F8FA" stroke="#1F2328" stroke-width="2.4"/>
+  </g>
+  <g stroke="#1F2328" stroke-width="2.4" stroke-linecap="round">
+    <path d="M582 136 L582 140 M582 160 L582 164 M568 150 L572 150 M592 150 L596 150 M572 140 L575 143 M589 157 L592 160 M592 140 L589 143 M575 157 L572 160"/>
+  </g>
+  <text x="470" y="166" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="21" font-weight="bold" fill="#1F2328">Settings → Pages</text>
+  <text x="358" y="198" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="14" fill="#4A5259">Source</text>
+  <text x="370" y="228" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="15" font-weight="bold" fill="#1F2328">Deploy from a branch</text>
+  <text x="568" y="229" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="14" fill="#4A5259">▾</text>
+  <text x="358" y="264" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="14" fill="#4A5259">Branch</text>
+  <text x="370" y="294" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" font-weight="bold" fill="#1F2328">main  /  (root)</text>
+  <text x="568" y="295" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="14" fill="#4A5259">▾</text>
+  <text x="537" y="348" text-anchor="middle" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" font-weight="bold" fill="#FFFFFF">Save</text>
+  <text x="358" y="348" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="13" fill="#4A5259">选分支和文件夹</text>
+
+  <!-- arrow -->
+  <path d="M608 262 L644 262" fill="none" stroke="#1F2328" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+
+  <!-- browser -->
+  <g filter="url(#wobble)">
+    <rect x="652" y="130" width="264" height="260" rx="14" fill="#FFFDF8" stroke="#1F2328" stroke-width="3"/>
+    <line x1="654" y1="170" x2="914" y2="170" stroke="#1F2328" stroke-width="2.4"/>
+    <rect x="702" y="139" width="204" height="22" rx="11" fill="#F6F8FA" stroke="#1F2328" stroke-width="1.8"/>
+    <rect x="670" y="256" width="90" height="26" rx="13" fill="#FFE45C" stroke="#1F2328" stroke-width="2.2"/>
+    <rect x="810" y="186" width="90" height="64" rx="8" fill="#DAFBE1" stroke="#1F2328" stroke-width="2.2"/>
+    <circle cx="896" cy="368" r="17" fill="#1A7F37" stroke="#1F2328" stroke-width="2.4"/>
+  </g>
+  <circle cx="666" cy="150" r="4" fill="#CF222E"/>
+  <circle cx="678" cy="150" r="4" fill="#FFE45C"/>
+  <circle cx="690" cy="150" r="4" fill="#1A7F37"/>
+  <text x="712" y="155" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="11" fill="#1F2328">you.github.io/hello-github/</text>
+  <path d="M666 210 Q 710 204 760 210" fill="none" stroke="#FFE45C" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+  <text x="670" y="211" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="18.5" font-weight="bold" fill="#1F2328">我的第一个网站</text>
+  <rect x="670" y="224" width="120" height="7" rx="3.5" fill="#D0D7DE"/>
+  <rect x="670" y="238" width="88" height="7" rx="3.5" fill="#D0D7DE"/>
+  <text x="715" y="274" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="14" font-weight="bold" fill="#1F2328">看看效果</text>
+  <path d="M822 238 l20 -24 13 15 9 -9 20 18 z" fill="#FFFDF8" stroke="#1F2328" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="884" cy="198" r="4.5" fill="#FFE45C" stroke="#1F2328" stroke-width="1.8"/>
+  <path d="M887 368 l6 6 l12 -13" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- labels under boxes -->
+  <text x="156" y="420" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="16" fill="#4A5259">仓库里的文件</text>
+  <text x="470" y="420" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="16" fill="#4A5259">保存后等 1–2 分钟</text>
+  <text x="784" y="420" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="17" font-weight="bold" fill="#1A7F37">上线成功！</text>
+
+  <!-- bottom url rule -->
+  <g filter="url(#wobble)">
+    <rect x="44" y="444" width="872" height="84" rx="12" fill="#FFF3B0" stroke="#1F2328" stroke-width="2.6"/>
+    <rect x="430" y="434" width="100" height="16" fill="#FFE45C" opacity="0.85"/>
+  </g>
+  <text x="68" y="480" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="16" font-weight="bold" fill="#1F2328">普通仓库 → https://你的用户名.github.io/仓库名/</text>
+  <text x="68" y="510" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="17" fill="#1F2328">用户主页仓库（用户名.github.io）→ https://你的用户名.github.io/</text>
+</svg>

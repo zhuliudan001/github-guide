@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="c3-title c3-desc">
+  <title id="c3-title">Git 的基本循环：四个区域与常用命令</title>
+  <desc id="c3-desc">手绘示意图：文件从工作区经过 git add 进入暂存区，git commit 进入本地仓库，git push 到 GitHub 远程仓库；git pull 把远程的改动拉回工作区。</desc>
+
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#E4EBF3" stroke-width="1"/>
+    </pattern>
+    <filter id="wobble" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="12" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrow-ink" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#1F2328" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#0969DA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="560" fill="#FBF8F0"/>
+  <rect width="960" height="560" fill="url(#grid)"/>
+  <rect x="14" y="14" width="932" height="532" rx="20" fill="none" stroke="#1F2328" stroke-width="2.5" filter="url(#wobble)"/>
+
+  <!-- header -->
+  <g filter="url(#wobble)">
+    <rect x="40" y="26" width="88" height="32" rx="16" fill="#FFE45C" stroke="#1F2328" stroke-width="2.5"/>
+  </g>
+  <text x="84" y="48" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="17" font-weight="bold" fill="#1F2328">第 3 章</text>
+  <text x="144" y="52" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="31" font-weight="bold" fill="#1F2328">Git 的基本循环：四个区域，五条命令</text>
+  <path d="M40 78 H920" fill="none" stroke="#1F2328" stroke-width="1.8" stroke-dasharray="2 8" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- four stations -->
+  <g filter="url(#wobble)">
+    <rect x="43" y="158" width="176" height="142" rx="12" fill="#FFF3B0" stroke="#1F2328" stroke-width="3"/>
+    <rect x="293" y="158" width="150" height="142" rx="12" fill="#DDF4FF" stroke="#1F2328" stroke-width="3"/>
+    <rect x="517" y="158" width="176" height="142" rx="12" fill="#DAFBE1" stroke="#1F2328" stroke-width="3"/>
+    <rect x="767" y="158" width="150" height="142" rx="12" fill="#FBEFFF" stroke="#1F2328" stroke-width="3"/>
+  </g>
+  <g font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" fill="#1F2328" text-anchor="middle">
+    <text x="131" y="200" font-size="23" font-weight="bold">工作区</text>
+    <text x="131" y="228" font-size="14">你正在编辑的文件</text>
+    <text x="131" y="268" font-size="15" fill="#4A5259">桌上草稿纸</text>
+
+    <text x="368" y="200" font-size="23" font-weight="bold">暂存区</text>
+    <text x="368" y="228" font-size="14">准备提交的改动</text>
+    <text x="368" y="268" font-size="15" fill="#4A5259">购物车</text>
+
+    <text x="605" y="200" font-size="23" font-weight="bold">本地仓库</text>
+    <text x="605" y="228" font-size="14">提交历史（.git）</text>
+    <text x="605" y="268" font-size="15" fill="#4A5259">家里的档案柜</text>
+
+    <text x="842" y="200" font-size="23" font-weight="bold">远程仓库</text>
+    <text x="842" y="228" font-size="14">GitHub 云端</text>
+    <text x="842" y="268" font-size="15" fill="#4A5259">共享保险柜</text>
+  </g>
+
+  <!-- arrows between stations -->
+  <path d="M225 238 L283 238" fill="none" stroke="#0969DA" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="257" y="142" text-anchor="middle" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" font-weight="bold" fill="#0969DA">git add</text>
+
+  <path d="M449 238 L507 238" fill="none" stroke="#0969DA" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="481" y="142" text-anchor="middle" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" font-weight="bold" fill="#0969DA">git commit</text>
+
+  <path d="M699 238 L757 238" fill="none" stroke="#0969DA" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="731" y="142" text-anchor="middle" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" font-weight="bold" fill="#0969DA">git push</text>
+
+  <!-- pull return path -->
+  <path d="M842 302 L842 368 L131 368 L131 308" fill="none" stroke="#1F2328" stroke-width="2.8" stroke-dasharray="9 8" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+  <g filter="url(#wobble)">
+    <rect x="288" y="350" width="364" height="36" rx="18" fill="#FFFDF8" stroke="#1F2328" stroke-width="2.4"/>
+  </g>
+  <text x="470" y="374" text-anchor="middle" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" font-weight="bold" fill="#1F2328">git pull ← 把 GitHub 的新改动拉回来</text>
+
+  <!-- sticky note bottom-left -->
+  <g transform="rotate(-1.2 220 452)" filter="url(#wobble)">
+    <rect x="56" y="408" width="330" height="88" rx="8" fill="#FFF3B0" stroke="#1F2328" stroke-width="2.6"/>
+    <rect x="196" y="398" width="52" height="16" fill="#FFE45C" opacity="0.85"/>
+  </g>
+  <text x="76" y="446" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="18" font-weight="bold" fill="#1F2328">小提醒：git status 是你最好的朋友</text>
+  <text x="76" y="474" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="16" fill="#4A5259">拿不准现在到哪一步，先敲它。</text>
+
+  <!-- terminal card bottom-right -->
+  <g filter="url(#wobble)">
+    <rect x="556" y="404" width="350" height="106" rx="10" fill="#FFFDF8" stroke="#1F2328" stroke-width="2.6"/>
+    <rect x="556" y="388" width="72" height="28" rx="8" fill="#FFE45C" stroke="#1F2328" stroke-width="2.2"/>
+  </g>
+  <text x="592" y="407" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="15" font-weight="bold" fill="#1F2328">终端</text>
+  <text x="576" y="438" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" fill="#1F2328">$ git add notes.md</text>
+  <text x="576" y="462" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" fill="#1F2328">$ git commit -m "添加学习笔记"</text>
+  <text x="576" y="486" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" font-weight="bold" fill="#0969DA">$ git push</text>
+</svg>

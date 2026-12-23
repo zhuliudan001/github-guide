@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">GitHub 图文入门：从你的电脑，到全世界</title>
+  <desc id="hero-desc">手绘示意图：左边的笔记本电脑里用 git push 把提交送到右边的 GitHub 云端仓库，GitHub Pages 再把网站发布到浏览器。</desc>
+
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#E4EBF3" stroke-width="1"/>
+    </pattern>
+    <filter id="wobble" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#0969DA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#1F2328" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- paper -->
+  <rect width="960" height="600" fill="#FBF8F0"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <rect x="14" y="14" width="932" height="572" rx="20" fill="none" stroke="#1F2328" stroke-width="2.5" filter="url(#wobble)"/>
+
+  <!-- hand-lettered heading -->
+  <path d="M60 162 Q 150 152 250 160" fill="none" stroke="#FFE45C" stroke-width="24" stroke-linecap="round" opacity="0.9"/>
+  <text x="64" y="102" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="44" font-weight="bold" fill="#1F2328">从你的电脑，</text>
+  <text x="64" y="158" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="44" font-weight="bold" fill="#1F2328">到全世界。</text>
+
+  <!-- sparkles -->
+  <g fill="#FFE45C" stroke="#1F2328" stroke-width="2" stroke-linejoin="round">
+    <path d="M322 74 l3.5 9 9 3.5 -9 3.5 -3.5 9 -3.5 -9 -9 -3.5 9 -3.5 z"/>
+    <path d="M520 88 l3 7.5 7.5 3 -7.5 3 -3 7.5 -3 -7.5 -7.5 -3 7.5 -3 z"/>
+    <path d="M56 212 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z"/>
+  </g>
+
+  <!-- laptop -->
+  <g filter="url(#wobble)">
+    <rect x="86" y="236" width="270" height="172" rx="12" fill="#FFFDF8" stroke="#1F2328" stroke-width="3.5"/>
+    <path d="M62 408 L380 408 L402 436 L40 436 Z" fill="#EEF1F4" stroke="#1F2328" stroke-width="3.5" stroke-linejoin="round"/>
+    <line x1="100" y1="268" x2="342" y2="268" stroke="#D0D7DE" stroke-width="2"/>
+    <circle cx="106" cy="253" r="4" fill="#CF222E"/>
+    <circle cx="121" cy="253" r="4" fill="#FFE45C"/>
+    <circle cx="136" cy="253" r="4" fill="#1A7F37"/>
+  </g>
+  <text x="104" y="300" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" fill="#1F2328">$ git add .</text>
+  <text x="104" y="328" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" fill="#1F2328">$ git commit -m "更新教程"</text>
+  <text x="104" y="356" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" font-weight="bold" fill="#0969DA">$ git push</text>
+  <text x="104" y="386" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="14" fill="#1A7F37">✓ 已推送到 GitHub</text>
+  <text x="221" y="478" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="22" font-weight="bold" fill="#1F2328">你的电脑 · 本地 Git</text>
+
+  <!-- push / pull arrows -->
+  <path d="M378 262 C 436 190, 500 150, 572 142" fill="none" stroke="#0969DA" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <g filter="url(#wobble)">
+    <rect x="408" y="108" width="112" height="34" rx="17" fill="#DDF4FF" stroke="#0969DA" stroke-width="2.5"/>
+  </g>
+  <text x="464" y="131" text-anchor="middle" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="16" font-weight="bold" fill="#0969DA">git push</text>
+
+  <path d="M566 204 C 520 272, 452 320, 396 330" fill="none" stroke="#1F2328" stroke-width="2.6" stroke-dasharray="8 8" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+  <g filter="url(#wobble)">
+    <rect x="430" y="248" width="112" height="32" rx="16" fill="#FFFDF8" stroke="#1F2328" stroke-width="2.2"/>
+  </g>
+  <text x="486" y="270" text-anchor="middle" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" fill="#1F2328">git pull</text>
+
+  <!-- cloud -->
+  <g filter="url(#wobble)">
+    <path d="M600 208 C562 208 548 176 574 160 C566 122 612 104 636 128 C650 92 708 86 726 120 C756 100 802 116 796 152 C828 156 838 194 808 208 Z" fill="#DDF4FF" stroke="#1F2328" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="634" y="184" width="196" height="46" rx="9" fill="#FFFDF8" stroke="#1F2328" stroke-width="2.5"/>
+  </g>
+  <text x="648" y="214" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="16" font-weight="bold" fill="#1F2328">hello-github</text>
+  <path d="M790 199 l3.2 6.8 7.4 1 -5.4 5.2 1.3 7.4 -6.5 -3.5 -6.5 3.5 1.3 -7.4 -5.4 -5.2 7.4 -1 z" fill="#FFE45C" stroke="#1F2328" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="704" y="172" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="32" font-weight="bold" fill="#1F2328">GitHub</text>
+
+  <!-- cat mascot -->
+  <g transform="translate(812,84) scale(0.72)" filter="url(#wobble)">
+    <path d="M-30 -14 L-28 -42 L-8 -24" fill="#FFFDF8" stroke="#1F2328" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M30 -14 L28 -42 L8 -24" fill="#FFFDF8" stroke="#1F2328" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M-34 -6 C-34 -34 34 -34 34 -6 C34 22 18 34 0 34 C-18 34 -34 22 -34 -6 Z" fill="#FFFDF8" stroke="#1F2328" stroke-width="3.5"/>
+    <circle cx="-12" cy="-2" r="3.4" fill="#1F2328"/>
+    <circle cx="12" cy="-2" r="3.4" fill="#1F2328"/>
+    <path d="M-7 8 Q-3.5 12 0 8 Q3.5 12 7 8" fill="none" stroke="#1F2328" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-36 4 L-48 0 M-36 10 L-48 12 M36 4 L48 0 M36 10 L48 12" stroke="#1F2328" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#wobble)">
+    <rect x="846" y="34" width="82" height="32" rx="16" fill="#FFF3B0" stroke="#1F2328" stroke-width="2.2"/>
+  </g>
+  <text x="887" y="56" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="17" font-weight="bold" fill="#1F2328">喵！收到</text>
+
+  <text x="704" y="262" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="21" font-weight="bold" fill="#1F2328">GitHub · 云端仓库与协作</text>
+
+  <!-- arrow: cloud to browser -->
+  <path d="M712 264 L712 310" fill="none" stroke="#1F2328" stroke-width="2.6" stroke-dasharray="7 7" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+  <text x="726" y="294" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="17" fill="#4A5259">自动上线</text>
+
+  <!-- browser window -->
+  <g filter="url(#wobble)">
+    <rect x="566" y="318" width="340" height="200" rx="12" fill="#FFFDF8" stroke="#1F2328" stroke-width="3.5"/>
+    <line x1="570" y1="352" x2="902" y2="352" stroke="#1F2328" stroke-width="2.5"/>
+    <rect x="630" y="325" width="262" height="22" rx="11" fill="#F6F8FA" stroke="#1F2328" stroke-width="1.8"/>
+    <rect x="790" y="376" width="96" height="66" rx="8" fill="#FFF3B0" stroke="#1F2328" stroke-width="2.5"/>
+    <path d="M804 430 l22 -26 14 16 10 -10 22 20 z" fill="#DAFBE1" stroke="#1F2328" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="866" cy="392" r="5" fill="#FFE45C" stroke="#1F2328" stroke-width="2"/>
+    <rect x="590" y="448" width="96" height="28" rx="14" fill="#FFE45C" stroke="#1F2328" stroke-width="2.4"/>
+  </g>
+  <circle cx="586" cy="336" r="4" fill="#CF222E"/>
+  <circle cx="600" cy="336" r="4" fill="#FFE45C"/>
+  <circle cx="614" cy="336" r="4" fill="#1A7F37"/>
+  <text x="640" y="341" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#1F2328">你.github.io/hello-github/</text>
+  <path d="M588 394 Q 640 386 700 392" fill="none" stroke="#FFE45C" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+  <text x="590" y="398" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="22" font-weight="bold" fill="#1F2328">GitHub 图文入门</text>
+  <rect x="590" y="408" width="170" height="8" rx="4" fill="#D0D7DE"/>
+  <rect x="590" y="424" width="130" height="8" rx="4" fill="#D0D7DE"/>
+  <text x="638" y="467" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="15" font-weight="bold" fill="#1F2328">开始阅读</text>
+  <text x="736" y="548" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="21" font-weight="bold" fill="#1F2328">GitHub Pages · 你的网站</text>
+
+  <!-- bottom-left note -->
+  <text x="64" y="520" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="23" font-weight="bold" fill="#1F2328">8 章 · 9 张手绘图 · 0 基础</text>
+  <path d="M62 534 Q 140 542 232 532 Q 300 524 352 536" fill="none" stroke="#FFE45C" stroke-width="9" stroke-linecap="round" opacity="0.85"/>
+</svg>

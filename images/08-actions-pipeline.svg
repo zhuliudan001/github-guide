@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="c8-title c8-desc">
+  <title id="c8-title">GitHub Actions 工作流</title>
+  <desc id="c8-desc">手绘示意图：git push 触发 on: push 事件，进入 .github/workflows/pages.yml 工作流，依次执行 checkout、configure-pages、upload-pages-artifact、deploy-pages 四个步骤，最后网站部署成功。</desc>
+
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#E4EBF3" stroke-width="1"/>
+    </pattern>
+    <filter id="wobble" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="27" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrow-ink" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#1F2328" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="560" fill="#FBF8F0"/>
+  <rect width="960" height="560" fill="url(#grid)"/>
+  <rect x="14" y="14" width="932" height="532" rx="20" fill="none" stroke="#1F2328" stroke-width="2.5" filter="url(#wobble)"/>
+
+  <!-- header -->
+  <g filter="url(#wobble)">
+    <rect x="40" y="26" width="88" height="32" rx="16" fill="#FFE45C" stroke="#1F2328" stroke-width="2.5"/>
+  </g>
+  <text x="84" y="48" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="17" font-weight="bold" fill="#1F2328">第 8 章</text>
+  <text x="144" y="52" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="31" font-weight="bold" fill="#1F2328">GitHub Actions：push 一下，流水线自己跑</text>
+  <path d="M40 78 H920" fill="none" stroke="#1F2328" stroke-width="1.8" stroke-dasharray="2 8" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- trigger -->
+  <text x="100" y="186" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="15" fill="#4A5259">触发事件</text>
+  <g filter="url(#wobble)">
+    <rect x="30" y="198" width="140" height="118" rx="12" fill="#FFF3B0" stroke="#1F2328" stroke-width="3"/>
+  </g>
+  <text x="100" y="244" text-anchor="middle" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="18" font-weight="bold" fill="#1F2328">git push</text>
+  <text x="100" y="272" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="14" fill="#1F2328">或手动点按钮</text>
+  <text x="100" y="298" text-anchor="middle" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="13" fill="#0969DA">on: push</text>
+  <path d="M174 257 L194 257" fill="none" stroke="#1F2328" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+
+  <!-- workflow box -->
+  <g filter="url(#wobble)">
+    <rect x="200" y="112" width="544" height="288" rx="14" fill="#FFFDF8" stroke="#1F2328" stroke-width="3"/>
+    <rect x="216" y="172" width="512" height="46" rx="8" fill="#DDF4FF" stroke="#1F2328" stroke-width="2.4"/>
+    <rect x="216" y="226" width="512" height="46" rx="8" fill="#DAFBE1" stroke="#1F2328" stroke-width="2.4"/>
+    <rect x="216" y="280" width="512" height="46" rx="8" fill="#FFF3B0" stroke="#1F2328" stroke-width="2.4"/>
+    <rect x="216" y="334" width="512" height="46" rx="8" fill="#FBEFFF" stroke="#1F2328" stroke-width="2.4"/>
+  </g>
+  <path d="M214 152 Q 320 146 432 152" fill="none" stroke="#FFE45C" stroke-width="15" stroke-linecap="round" opacity="0.9"/>
+  <text x="216" y="150" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="15" font-weight="bold" fill="#1F2328">.github/workflows/pages.yml</text>
+  <text x="728" y="150" text-anchor="end" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#4A5259">runs-on: ubuntu-latest</text>
+
+  <g font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="14" font-weight="bold" fill="#1F2328">
+    <text x="230" y="192">① actions/checkout@v4</text>
+    <text x="230" y="246">② actions/configure-pages@v5</text>
+    <text x="230" y="300">③ actions/upload-pages-artifact@v3</text>
+    <text x="230" y="354">④ actions/deploy-pages@v4</text>
+  </g>
+  <g font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="14" fill="#4A5259">
+    <text x="230" y="210">把仓库代码拿到这台机器上</text>
+    <text x="230" y="264">读取 Pages 配置</text>
+    <text x="230" y="318">把仓库根目录 (path: .) 打成站点包</text>
+    <text x="230" y="372">发布上线，输出网址</text>
+  </g>
+
+  <!-- arrow to result -->
+  <path d="M748 257 L760 257" fill="none" stroke="#1F2328" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+
+  <!-- result card -->
+  <g filter="url(#wobble)">
+    <rect x="768" y="178" width="152" height="130" rx="12" fill="#FFFDF8" stroke="#1F2328" stroke-width="2.8"/>
+    <line x1="770" y1="200" x2="918" y2="200" stroke="#1F2328" stroke-width="2.2"/>
+    <rect x="778" y="226" width="90" height="7" rx="3.5" fill="#D0D7DE"/>
+    <rect x="778" y="240" width="60" height="7" rx="3.5" fill="#D0D7DE"/>
+    <circle cx="898" cy="286" r="16" fill="#1A7F37" stroke="#1F2328" stroke-width="2.4"/>
+  </g>
+  <circle cx="782" cy="189" r="3.5" fill="#CF222E"/>
+  <circle cx="792" cy="189" r="3.5" fill="#FFE45C"/>
+  <circle cx="802" cy="189" r="3.5" fill="#1A7F37"/>
+  <text x="812" y="193" font-family="'Cascadia Code',Consolas,'Courier New',monospace" font-size="10.5" fill="#1F2328">you.github.io</text>
+  <path d="M776 272 Q 812 266 852 272" fill="none" stroke="#FFE45C" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+  <text x="778" y="274" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="18" font-weight="bold" fill="#1F2328">我的网站</text>
+  <path d="M890 286 l5 5 l11 -11" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="844" y="338" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="18" font-weight="bold" fill="#1A7F37">部署成功</text>
+  <text x="844" y="362" text-anchor="middle" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="14" fill="#4A5259">网站自动更新</text>
+
+  <!-- bottom tips -->
+  <text x="52" y="442" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="18" font-weight="bold" fill="#1F2328">去哪看：仓库顶部的 Actions 标签页，每次运行一条记录，点进去看每一步日志。</text>
+  <text x="52" y="472" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="17" fill="#4A5259">红色叉号 = 失败：展开失败的那一步，报错通常写得很直白。</text>
+  <text x="52" y="502" font-family="'KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="17" fill="#4A5259">密钥别写进 YAML：放到 Settings → Secrets，用 ${{ secrets.名字 }} 引用。</text>
+</svg>
