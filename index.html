@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="GitHub 图文入门：写给完全没碰过 GitHub 的你，8 章、9 张手绘图，每章 10 分钟，读完就能建仓库、发 Pull Request、把作品发布到网上。">
+<title>GitHub 图文入门 · 8 章手绘图解教程</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFE45C'/%3E%3Cpath d='M14 24 L16 8 L28 18 M50 24 L48 8 L36 18' fill='none' stroke='%231F2328' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='36' r='18' fill='%23FFFDF8' stroke='%231F2328' stroke-width='4'/%3E%3Ccircle cx='25' cy='34' r='2.6' fill='%231F2328'/%3E%3Ccircle cx='39' cy='34' r='2.6' fill='%231F2328'/%3E%3Cpath d='M28 42 Q32 46 36 42' fill='none' stroke='%231F2328' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#FBF8F0;
+    --card:#FFFDF8;
+    --ink:#1F2328;
+    --ink-2:#4A5259;
+    --muted:#6E7781;
+    --line:rgba(31,35,40,.22);
+    --blue:#0969DA;
+    --green:#1A7F37;
+    --yellow:#FFE45C;
+    --yellow-soft:#FFF3B0;
+    --blue-soft:#DDF4FF;
+    --green-soft:#DAFBE1;
+    --purple-soft:#FBEFFF;
+    --coral:#CF222E;
+    --hand:"KaiTi","Kaiti SC","STKaiti","LXGW WenKai","Comic Sans MS",cursive;
+    --sans:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --mono:"Cascadia Code","JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    --sketch:255px 15px 225px 15px / 15px 225px 15px 255px;
+    --sticky:126px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16.5px;
+    line-height:1.9;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(rgba(9,105,218,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(9,105,218,.055) 1px, transparent 1px);
+    background-size:28px 28px;
+  }
+  a{color:var(--blue)}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+  .chapter:focus-visible,.outro:focus-visible,.hero:focus-visible{outline:none}
+  img{max-width:100%;height:auto}
+
+  /* reading progress: a highlighter stroke across the top */
+  .progress{position:fixed;inset:0 0 auto 0;height:5px;z-index:60;background:var(--yellow);transform-origin:0 50%;transform:scaleX(0);border-radius:0 4px 4px 0;pointer-events:none}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
+  .topbar-inner{max-width:1180px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-family:var(--hand);font-size:21px;font-weight:700;line-height:1.2;white-space:nowrap}
+  .brand svg{flex:none}
+  .topbar-note{font-family:var(--hand);font-size:16px;color:var(--ink-2);white-space:nowrap}
+  @media (max-width: 720px){.topbar-note{display:none}}
+
+  /* layout */
+  .shell{max-width:1180px;margin:0 auto;padding:0 20px}
+  main{padding-bottom:10px}
+
+  /* table of contents: horizontal chips on small screens, sticky card on wide screens */
+  .toc{position:sticky;top:58px;z-index:40;margin:0 -20px;padding:10px 20px;background:var(--paper);border-bottom:2px dashed var(--line);overflow-x:auto;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc-nav{display:flex;align-items:center}
+  .toc-title,.toc-foot{display:none}
+  .toc-nav ol{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+  .toc-nav a{display:flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:4px 12px;border:2px solid transparent;border-radius:999px;line-height:1.6}
+  .toc-num{font-family:var(--hand);font-size:15px;font-weight:700;color:var(--muted)}
+  @supports (scroll-target-group: auto){
+    .toc-nav{scroll-target-group:auto}
+    .toc-nav a:target-current{background:var(--yellow);border-color:var(--ink)}
+    .toc-nav a:target-current .toc-num{color:var(--ink)}
+  }
+  .toc-nav a[aria-current="true"]{background:var(--yellow);border-color:var(--ink)}
+  .toc-nav a[aria-current="true"] .toc-num{color:var(--ink)}
+
+  /* hero */
+  .hero{padding:34px 0 6px}
+  .kicker{font-family:var(--hand);font-size:19px;color:var(--ink-2);margin:0 0 4px}
+  h1{font-family:var(--hand);font-size:clamp(46px,9vw,86px);line-height:1.08;font-weight:700;margin:0 0 18px;letter-spacing:.01em}
+  .hl{white-space:nowrap;padding:0 .1em;margin:0 -.05em;background-image:linear-gradient(transparent 56%, var(--yellow) 56%, var(--yellow) 92%, transparent 92%);background-repeat:no-repeat;background-size:100% 100%}
+  .lead{font-size:18.5px;line-height:1.85;color:var(--ink-2);max-width:60ch;margin:0 0 22px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--hand);font-size:19px;font-weight:700;line-height:1.4;color:var(--ink);text-decoration:none;padding:9px 22px;border:2.5px solid var(--ink);border-radius:var(--sketch);background:var(--card);box-shadow:3px 4px 0 var(--ink)}
+  .btn-primary{background:var(--yellow)}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:5px 6px 0 var(--ink)}
+  .btn:active{transform:translate(1px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0 0 26px;padding:0}
+  .hero-meta li{font-family:var(--hand);font-size:16px;font-weight:700;line-height:1.5;padding:2px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--card)}
+  .hero-meta li:nth-child(1){background:var(--yellow)}
+  .hero-meta li:nth-child(2){background:var(--blue-soft)}
+  .hero-meta li:nth-child(3){background:var(--green-soft)}
+  .hero-meta li:nth-child(4){background:var(--purple-soft)}
+
+  /* taped figure */
+  .taped{position:relative;margin:26px 0 8px;padding:10px;background:var(--card);border:2.5px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 rgba(31,35,40,.10)}
+  .taped::before,.taped::after{content:"";position:absolute;top:-12px;width:64px;height:20px;background:rgba(255,228,92,.85);border:1px solid rgba(31,35,40,.28);z-index:1}
+  .taped::before{left:26px;transform:rotate(-4deg)}
+  .taped::after{right:26px;transform:rotate(3deg)}
+  .taped img{display:block;width:100%;border-radius:7px}
+  figcaption{font-family:var(--hand);font-size:16.5px;color:var(--ink-2);text-align:center;margin-top:8px;line-height:1.6}
+
+  /* chapters */
+  .chapter{padding:56px 0 8px;margin-top:44px;border-top:2px dashed var(--line);scroll-margin-top:var(--sticky)}
+  .chapter:first-of-type{border-top:0}
+  .ch-head{display:flex;align-items:flex-start;gap:18px}
+  .ch-num{flex:none;width:62px;height:62px;display:grid;place-items:center;font-family:var(--hand);font-size:28px;font-weight:700;line-height:1;background:var(--chip,var(--yellow));border:3px solid var(--ink);border-radius:52% 48% 55% 45% / 45% 55% 45% 55%;transform:rotate(-3deg);margin-top:4px}
+  h2{font-family:var(--hand);font-size:clamp(28px,4.4vw,40px);line-height:1.25;font-weight:700;margin:0;text-wrap:balance}
+  .ch-oneline{margin:10px 0 0;font-size:17px;color:var(--ink-2);line-height:1.75}
+  mark{color:inherit;background:linear-gradient(transparent 38%, var(--yellow) 38%, var(--yellow) 90%, transparent 90%);padding:0 3px}
+  .ch-body p{margin:16px 0}
+  .ch-body h3{display:flex;align-items:center;gap:10px;font-family:var(--hand);font-size:25px;line-height:1.3;font-weight:700;margin:30px 0 8px}
+  .ch-body h3::before{content:"";flex:none;width:24px;height:4px;border-radius:2px;background:var(--ink);transform:rotate(-5deg)}
+  code{font-family:var(--mono);font-size:.88em;font-variant-ligatures:none;background:rgba(31,35,40,.06);border:1px solid rgba(31,35,40,.12);border-radius:5px;padding:.08em .38em}
+  .checks{list-style:none;margin:10px 0 18px;padding:0;display:grid;gap:9px}
+  .checks li{position:relative;padding-left:34px;line-height:1.8}
+  .checks li::before{content:"";position:absolute;left:4px;top:.52em;width:14px;height:8px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+
+  /* sticky note: try it */
+  .note{position:relative;margin:28px 0 18px;padding:20px 22px 14px;background:var(--yellow-soft);border:2.5px solid var(--ink);border-radius:10px 14px 12px 16px;box-shadow:4px 5px 0 rgba(31,35,40,.12);transform:rotate(-.35deg)}
+  .note::before{content:"";position:absolute;top:-11px;left:30px;width:58px;height:18px;background:var(--yellow);opacity:.9;border:1px solid rgba(31,35,40,.28);transform:rotate(-3deg)}
+  .note-tag{display:inline-block;font-family:var(--hand);font-size:20px;font-weight:700;line-height:1.3;margin:0 0 4px}
+  .note ol{margin:2px 0 0;padding-left:1.4em}
+  .note li{margin:4px 0;line-height:1.8}
+
+  /* terminal block */
+  .term{position:relative;margin:30px 0 20px;padding:30px 20px 16px;background:var(--card);border:2.5px solid var(--ink);border-radius:10px;box-shadow:4px 5px 0 rgba(31,35,40,.10);font-family:var(--mono);font-size:14.5px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+  .term::before{content:attr(data-tag);position:absolute;top:-15px;left:18px;font-family:var(--hand);font-size:16px;font-weight:700;line-height:1.5;background:var(--yellow);border:2px solid var(--ink);border-radius:6px;padding:1px 12px}
+  .term code{background:none;border:0;padding:0;font-size:inherit}
+  .term .cm{color:var(--muted)}
+  .term .pr{color:var(--blue);font-weight:700}
+  .term .kw{color:var(--blue);font-weight:700}
+
+  /* table */
+  .table-wrap{margin:18px 0;overflow-x:auto}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.7;background:var(--card);border:2.5px solid var(--ink);border-radius:12px;overflow:hidden}
+  th,td{padding:9px 14px;text-align:left;border-bottom:2px dashed var(--line)}
+  th{font-family:var(--hand);font-size:18px;background:var(--yellow-soft)}
+  tr:last-child td{border-bottom:0}
+  td code{word-break:break-all}
+
+  .ch-more{margin:20px 0 0;font-family:var(--hand);font-size:19px;font-weight:700}
+  .ch-more a{color:var(--blue);text-decoration:underline wavy rgba(9,105,218,.45);text-underline-offset:6px;text-decoration-thickness:1.5px}
+  .ch-more a:hover{text-decoration-thickness:2.5px}
+
+  /* outro */
+  .outro{position:relative;margin:64px 0 30px;padding:28px 26px 24px;background:var(--yellow-soft);border:2.5px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 rgba(31,35,40,.12);scroll-margin-top:var(--sticky)}
+  .outro::before{content:"";position:absolute;top:-12px;left:36px;width:70px;height:20px;background:var(--yellow);opacity:.9;border:1px solid rgba(31,35,40,.28);transform:rotate(-3deg)}
+  .outro h2{margin:0 0 8px}
+  .outro p{margin:8px 0 18px;max-width:60ch}
+  .outro .hero-actions{margin:0}
+
+  footer{border-top:2px solid var(--ink);background:rgba(255,253,248,.7)}
+  .foot-inner{max-width:1180px;margin:0 auto;padding:20px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:14px;color:var(--ink-2)}
+  footer a{color:var(--ink)}
+
+  @media (prefers-reduced-motion: no-preference){
+    html{scroll-behavior:smooth}
+    .btn{transition:transform .14s ease, box-shadow .14s ease}
+  }
+
+  @media (min-width: 1040px){
+    :root{--sticky:96px}
+    .shell{display:grid;grid-template-columns:236px minmax(0,1fr);column-gap:56px;align-items:start;padding-top:6px}
+    .toc{position:sticky;top:84px;z-index:1;align-self:start;overflow:visible;margin:0;padding:6px 6px 10px;background:none;border:0}
+    .toc-nav{display:block;background:var(--card);border:2.5px solid var(--ink);border-radius:14px;padding:18px 14px 14px;box-shadow:4px 5px 0 rgba(31,35,40,.10);transform:rotate(-.6deg)}
+    .toc-title{display:flex;align-items:baseline;justify-content:space-between;font-family:var(--hand);font-size:25px;font-weight:700;line-height:1.3;margin:0 6px 10px;padding-bottom:8px;border-bottom:2px dashed var(--line)}
+    .toc-title span{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted)}
+    .toc-nav ol{display:grid;gap:2px}
+    .toc-nav a{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:500;line-height:1.5;padding:6px 8px;border:2px solid transparent;border-radius:10px;white-space:normal}
+    .toc-nav a:hover{background:rgba(255,228,92,.4)}
+    .toc-foot{display:block;margin:12px 6px 0;font-size:13px;color:var(--muted)}
+    .toc-foot a{color:var(--blue)}
+    .hero,.chapter,.outro{max-width:800px}
+    .hero{padding-top:40px}
+  }
+  @media (max-width: 560px){
+    body{font-size:16px}
+    .ch-head{gap:14px}
+    .ch-num{width:52px;height:52px;font-size:23px}
+    .term{font-size:13px;padding:28px 14px 14px}
+    .note{padding:18px 16px 12px}
+  }
+</style>
+</head>
+<body id="top">
+<div class="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#FFE45C"/>
+        <path d="M14 24 L16 8 L28 18 M50 24 L48 8 L36 18" fill="none" stroke="#1F2328" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="32" cy="36" r="18" fill="#FFFDF8" stroke="#1F2328" stroke-width="4"/>
+        <circle cx="25" cy="34" r="2.6" fill="#1F2328"/>
+        <circle cx="39" cy="34" r="2.6" fill="#1F2328"/>
+        <path d="M28 42 Q32 46 36 42" fill="none" stroke="#1F2328" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>GitHub 图文入门</span>
+    </a>
+    <span class="topbar-note">8 章 · 0 基础 · 每章 10 分钟</span>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" aria-label="章节目录">
+    <nav class="toc-nav" aria-label="章节导航">
+      <p class="toc-title">目录 <span>共 8 章</span></p>
+      <ol>
+        <li><a href="#ch1"><span class="toc-num">01</span>GitHub 是什么</a></li>
+        <li><a href="#ch2"><span class="toc-num">02</span>第一个仓库</a></li>
+        <li><a href="#ch3"><span class="toc-num">03</span>克隆到本地</a></li>
+        <li><a href="#ch4"><span class="toc-num">04</span>分支与合并</a></li>
+        <li><a href="#ch5"><span class="toc-num">05</span>Pull Request</a></li>
+        <li><a href="#ch6"><span class="toc-num">06</span>Issue 与 Projects</a></li>
+        <li><a href="#ch7"><span class="toc-num">07</span>GitHub Pages</a></li>
+        <li><a href="#ch8"><span class="toc-num">08</span>GitHub Actions</a></li>
+      </ol>
+      <p class="toc-foot">文字版：<a href="README.md">README.md</a></p>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-h">
+      <p class="kicker">写给完全没碰过 GitHub 的你</p>
+      <h1 id="hero-h">GitHub <span class="hl">图文入门</span></h1>
+      <p class="lead">8 章、9 张手绘图，每章 10 分钟。不假设你懂命令行，只把 GitHub 最常用的概念用图和例子讲清楚——读完你就能建仓库、发 Pull Request，还能把作品免费发布到网上。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#ch1">从第 1 章开始 ↓</a>
+        <a class="btn" href="README.md">先看文字版 README</a>
+      </div>
+      <ul class="hero-meta">
+        <li>8 章</li>
+        <li>9 张手绘图</li>
+        <li>0 基础</li>
+        <li>离线可读</li>
+      </ul>
+      <figure class="taped">
+        <img src="images/hero.svg" width="960" height="600" alt="从你的电脑到全世界：笔记本上的本地 Git 通过 git push 把提交送到 GitHub 云端仓库，GitHub Pages 再把网站发布到浏览器。">
+      </figure>
+    </section>
+
+    <!-- ===================== 第 1 章 ===================== -->
+    <section class="chapter" id="ch1" aria-labelledby="ch1-h" tabindex="-1" style="--chip:#FFE45C">
+      <header class="ch-head">
+        <span class="ch-num" aria-hidden="true">01</span>
+        <div>
+          <h2 id="ch1-h">GitHub 到底是什么？</h2>
+          <p class="ch-oneline"><mark>一句话：</mark>Git 是装在你电脑上的「时光机」，GitHub 是存放这些记录的网站，也是一个巨大的协作社区。</p>
+        </div>
+      </header>
+      <figure class="taped">
+        <img src="images/01-git-vs-github.svg" width="960" height="560" alt="左边是电脑上的本地 Git，记录 v1 到 v3 三次提交并可回退；右边是 GitHub 云端仓库与协作伙伴；中间通过 git push 上传、git pull 下载。">
+        <figcaption>图 1　Git 负责记录历史，GitHub 负责云端共享与协作。</figcaption>
+      </figure>
+      <div class="ch-body">
+        <p>你一定见过「毕业论文_最终版_真的不改了.doc」。每改一次就另存一份，最后自己都分不清哪份最新。Git 就是来终结这种混乱的：它自动记住每一次修改——谁改的、什么时候、改了什么、为什么改，想回到哪个保存点都行。</p>
+        <p>两者的分工其实很简单：<strong>Git</strong> 运行在你自己的电脑上，只负责记录历史；<strong>GitHub</strong> 是一个网站，把你的仓库放到云端，让全世界都能看到、都能一起改。Git 像 Word 的「修订记录」，GitHub 像在线共享文档。</p>
+        <h3>记住这几点</h3>
+        <ul class="checks">
+          <li>Git 在本地管记录，GitHub 在云端管共享与协作——两者不是一回事，但配合使用。</li>
+          <li><code>git push</code> 把本地提交上传到 GitHub，<code>git pull</code> 把 GitHub 的改动拉回本地。</li>
+          <li>仓库、提交、分支、合并、Pull Request、Issue、Fork、Star——8 个词，后面 7 章逐个讲。</li>
+        </ul>
+        <div class="note">
+          <p class="note-tag">动手试试</p>
+          <ol>
+            <li>打开 <a href="https://github.com">github.com</a> 注册账号。用户名会出现在你以后的主页网址里，选个像样的英文名或拼音。</li>
+            <li>登录后随便逛一个热门仓库，认识右上角的 Watch、Fork、Star 三个按钮。</li>
+          </ol>
+        </div>
+        <p class="ch-more"><a href="docs/01-what-is-github.md">读完整章：第 1 章 · GitHub 到底是什么？ →</a></p>
+      </div>
+    </section>
+
+    <!-- ===================== 第 2 章 ===================== -->
+    <section class="chapter" id="ch2" aria-labelledby="ch2-h" tabindex="-1" style="--chip:#DDF4FF">
+      <header class="ch-head">
+        <span class="ch-num" aria-hidden="true">02</span>
+        <div>
+          <h2 id="ch2-h">创建你的第一个仓库</h2>
+          <p class="ch-oneline"><mark>一句话：</mark>仓库（Repository）= 一个项目的文件夹 + 它从出生到现在的全部历史记录。</p>
+        </div>
+      </header>
+      <figure class="taped">
+        <img src="images/02-repo-anatomy.svg" width="960" height="560" alt="仓库页面导览：标注了仓库名、标签页、绿色 Code 按钮、文件列表、README 和 Watch、Fork、Star 三件套。">
+        <figcaption>图 2　第一次打开仓库，先认识这 6 个地方。</figcaption>
+      </figure>
+      <div class="ch-body">
+        <p>仓库里有两样东西：你放进去的文件，以及每次提交留下的完整快照（存在隐藏的 <code>.git</code> 文件夹里，Git 自动维护，平时不用碰）。</p>
+        <p>建仓库只要五步：点右上角 <strong>+</strong> → <strong>New repository</strong> → 名字填 <code>hello-github</code> → 选 <strong>Public</strong> → 勾选 <strong>Add a README file</strong> → 点绿色的 <strong>Create repository</strong>。建好后对照图 2，把仓库名、标签页、绿色 <code>&lt;&gt; Code</code> 按钮、文件列表、README 和右上角三件套认个脸熟。</p>
+        <h3>记住这几点</h3>
+        <ul class="checks">
+          <li>仓库 = 文件 + 历史，是 GitHub 上一切的基本单位。</li>
+          <li>README.md 是仓库的门面，用 Markdown 写，改完点 Commit changes。</li>
+          <li>绿色 <code>&lt;&gt; Code</code> 按钮里藏着克隆地址，第 3 章马上用。</li>
+        </ul>
+        <pre class="term" data-tag="README.md 常用语法"><code># 一级标题
+## 二级标题
+
+- 列表项
+**加粗** 和 `行内代码`
+[链接文字](https://example.com)
+![图片说明](images/demo.png)</code></pre>
+        <div class="note">
+          <p class="note-tag">动手试试</p>
+          <ol>
+            <li>建一个公开仓库 <code>hello-github</code>，勾选 Add a README file。</li>
+            <li>点铅笔图标编辑 README，用标题、列表、链接写三行自我介绍，提交保存。</li>
+          </ol>
+        </div>
+        <p class="ch-more"><a href="docs/02-first-repository.md">读完整章：第 2 章 · 创建你的第一个仓库 →</a></p>
+      </div>
+    </section>
+
+    <!-- ===================== 第 3 章 ===================== -->
+    <section class="chapter" id="ch3" aria-labelledby="ch3-h" tabindex="-1" style="--chip:#DAFBE1">
+      <header class="ch-head">
+        <span class="ch-num" aria-hidden="true">03</span>
+        <div>
+          <h2 id="ch3-h">把仓库克隆到本地：Git 的基本循环</h2>
+          <p class="ch-oneline"><mark>一句话：</mark>在电脑上改文件，然后 <code>add → commit → push</code> 三步送到 GitHub；别人改了，用 <code>pull</code> 拉回来。</p>
+        </div>
+      </header>
+      <figure class="taped">
+        <img src="images/03-git-workflow.svg" width="960" height="560" alt="Git 的四个区域：工作区经 git add 进入暂存区，经 git commit 进入本地仓库，经 git push 到远程仓库；git pull 把远程的改动拉回工作区。">
+        <figcaption>图 3　四个区域，五条命令，就是 Git 每天的全部日常。</figcaption>
+      </figure>
+      <div class="ch-body">
+        <p>先到 <a href="https://git-scm.com">git-scm.com</a> 安装 Git，打开终端设置一次名字和邮箱。然后点仓库的绿色 <code>&lt;&gt; Code</code> 按钮复制地址，<code>git clone</code> 把整个仓库连同历史下载到本地——克隆只需要做一次，以后同步都用 <code>git pull</code>。</p>
+        <p>Git 把文件分成四个区域：<strong>工作区</strong>（你编辑的文件）→ <strong>暂存区</strong>（购物车）→ <strong>本地仓库</strong>（档案柜）→ <strong>远程仓库</strong>（GitHub）。每天做的事，就是在它们之间搬文件。</p>
+        <pre class="term" data-tag="终端"><code><span class="pr">$</span> git config --global user.name "你的名字"
+<span class="pr">$</span> git config --global user.email "你注册 GitHub 的邮箱"
+
+<span class="pr">$</span> git clone https://github.com/你的用户名/hello-github.git
+<span class="pr">$</span> cd hello-github
+
+<span class="pr">$</span> git status          <span class="cm"># 看看现在是什么状态（最常用）</span>
+<span class="pr">$</span> git add notes.md    <span class="cm"># 放进暂存区（git add . 表示全部）</span>
+<span class="pr">$</span> git commit -m "添加第一篇学习笔记"
+<span class="pr">$</span> git push            <span class="cm"># 推送到 GitHub</span>
+<span class="pr">$</span> git pull            <span class="cm"># 把 GitHub 上的新改动拉下来</span></code></pre>
+        <h3>记住这几点</h3>
+        <ul class="checks">
+          <li>核心循环：改文件 → <code>git add</code> → <code>git commit</code> → <code>git push</code>；同步别人的改动用 <code>git pull</code>。</li>
+          <li>提交信息动词开头、说清做了什么，别写「update」「修改一下」。</li>
+          <li>push 被拒绝？说明远程有你本地没有的提交：先 <code>git pull</code>，再 <code>git push</code>。</li>
+        </ul>
+        <div class="note">
+          <p class="note-tag">动手试试</p>
+          <ol>
+            <li>clone 自己的 <code>hello-github</code>，新建 <code>notes.md</code> 写三行字。</li>
+            <li>走一遍 add → commit → push，到网页上确认文件出现；再在网页改 README，回本地 <code>git pull</code> 看变化。</li>
+          </ol>
+        </div>
+        <p class="ch-more"><a href="docs/03-git-basics.md">读完整章：第 3 章 · 把仓库克隆到本地 →</a></p>
+      </div>
+    </section>
+
+    <!-- ===================== 第 4 章 ===================== -->
+    <section class="chapter" id="ch4" aria-labelledby="ch4-h" tabindex="-1" style="--chip:#FFF3B0">
+      <header class="ch-head">
+        <span class="ch-num" aria-hidden="true">04</span>
+        <div>
+          <h2 id="ch4-h">分支与合并：并行开发不打架</h2>
+          <p class="ch-oneline"><mark>一句话：</mark>分支是一条独立的「平行时间线」，你在上面随便改，改好了再合并回主线 <code>main</code>。</p>
+        </div>
+      </header>
+      <figure class="taped">
+        <img src="images/04-branch-merge.svg" width="960" height="560" alt="main 主线在分叉点分出 feature/learning-notes 分支，分支上做了两次提交，然后合并回 main 生成合并提交；下方是冲突标记示例和解决三步。">
+        <figcaption>图 4　开一条分支去折腾，做完再合并回来。</figcaption>
+      </figure>
+      <div class="ch-body">
+        <p><code>main</code> 是主线，要随时保持能用。想做新功能或大改文档时，开一条分支去折腾，做完再合并回来；做到一半不想做了，删掉分支，<code>main</code> 毫发无损。</p>
+        <p>合并时 Git 会逐行对比两边：<code>main</code> 没动过就快进；两边各改各的就自动三方合并；<strong>改了同一行就会冲突</strong>——打开文件，删掉 <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>、<code>=======</code>、<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> 这些标记，留下想要的内容，再 <code>git add</code>、<code>git commit</code> 就解决了。</p>
+        <pre class="term" data-tag="终端"><code><span class="pr">$</span> git switch -c feature/learning-notes   <span class="cm"># 新建并切换分支</span>
+<span class="pr">$</span> git switch main                        <span class="cm"># 切回主线</span>
+<span class="pr">$</span> git merge feature/learning-notes       <span class="cm"># 把分支合并进来</span>
+<span class="pr">$</span> git branch -d feature/learning-notes   <span class="cm"># 合并后删掉分支</span></code></pre>
+        <h3>记住这几点</h3>
+        <ul class="checks">
+          <li>一个分支只做一件事，命名用 <code>feature/</code>、<code>fix/</code>、<code>docs/</code> 前缀。</li>
+          <li>冲突不可怕：改文件 → 删标记 → <code>git add</code> → <code>git commit</code>。</li>
+          <li>拿不准就 <code>git merge --abort</code>，取消这次合并，回到合并前的样子。</li>
+        </ul>
+        <div class="note">
+          <p class="note-tag">动手试试</p>
+          <ol>
+            <li>建分支 <code>docs/intro</code>，在 README 加一段「关于我」，commit 后切回 <code>main</code> 并 merge。</li>
+            <li>故意在两条线上改同一行，制造一次冲突，按上面的三步解决它。</li>
+          </ol>
+        </div>
+        <p class="ch-more"><a href="docs/04-branch-and-merge.md">读完整章：第 4 章 · 分支与合并 →</a></p>
+      </div>
+    </section>
+
+    <!-- ===================== 第 5 章 ===================== -->
+    <section class="chapter" id="ch5" aria-labelledby="ch5-h" tabindex="-1" style="--chip:#FFE45C">
+      <header class="ch-head">
+        <span class="ch-num" aria-hidden="true">05</span>
+        <div>
+          <h2 id="ch5-h">Pull Request：团队协作的核心</h2>
+          <p class="ch-oneline"><mark>一句话：</mark>Pull Request（PR）= 一份「请把我这个分支的改动合并进去」的申请，顺便让所有人评审、讨论、留痕。</p>
+        </div>
+      </header>
+      <figure class="taped">
+        <img src="images/05-pull-request-flow.svg" width="960" height="560" alt="Pull Request 六步流程卡片：Fork、建分支、提交并推送、发起 PR、审查 Review、合并 Merge。">
+        <figcaption>图 5　从 Fork 到 Merge 的六步，第 4 步「发起 PR」是关键。</figcaption>
+      </figure>
+      <div class="ch-body">
+        <p>自己的仓库：建分支 → 推送 → 发 PR → 自己合并（也推荐走 PR，留个记录）。别人的仓库你没有写权限：先点右上角 <strong>Fork</strong> 复制一份到自己账号，再改，再向原仓库发 PR。</p>
+        <p>推送分支后，网页上会出现黄色的 <strong>Compare &amp; pull request</strong> 按钮。写清标题和说明，创建 PR；审查者在 <strong>Files changed</strong> 里逐行评论、批准或要求修改；最后点 <strong>Merge pull request</strong>，可选普通合并、Squash 或 Rebase，合并后顺手删掉分支。</p>
+        <pre class="term" data-tag="终端"><code><span class="pr">$</span> git switch -c fix/typo
+<span class="pr">$</span> git add .
+<span class="pr">$</span> git commit -m "修复 README 中的错别字"
+<span class="pr">$</span> git push -u origin fix/typo</code></pre>
+        <h3>记住这几点</h3>
+        <ul class="checks">
+          <li>PR = 申请合并 + 评审讨论，是 GitHub 协作的核心。</li>
+          <li>好 PR：小、只做一件事，说明写清「改了什么 / 为什么 / 怎么验证」。</li>
+          <li>在说明里写 <code>Closes #3</code>，合并时会自动关闭第 3 号 Issue。</li>
+        </ul>
+        <div class="note">
+          <p class="note-tag">动手试试</p>
+          <ol>
+            <li>新建分支 <code>fix/readme</code>，改一句 README 并推送。</li>
+            <li>在网页点 Compare &amp; pull request，标题写「补充 README」，说明写三行；给自己留一条评论，然后 Merge 并删除分支。</li>
+          </ol>
+        </div>
+        <p class="ch-more"><a href="docs/05-pull-request.md">读完整章：第 5 章 · Pull Request：团队协作的核心 →</a></p>
+      </div>
+    </section>
+
+    <!-- ===================== 第 6 章 ===================== -->
+    <section class="chapter" id="ch6" aria-labelledby="ch6-h" tabindex="-1" style="--chip:#FBEFFF">
+      <header class="ch-head">
+        <span class="ch-num" aria-hidden="true">06</span>
+        <div>
+          <h2 id="ch6-h">Issue 与 Projects：把想法和问题管起来</h2>
+          <p class="ch-oneline"><mark>一句话：</mark>Issue 是仓库里的一张「任务卡片」——问题、想法、待办都能记，能讨论，也能被 PR 自动关闭。</p>
+        </div>
+      </header>
+      <figure class="taped">
+        <img src="images/06-issue-lifecycle.svg" width="960" height="560" alt="一张 Issue 卡片标注了标题、正文、Labels、Assignees 和 Open 状态；下方是 Open、讨论、关联 PR、Closed 的时间线，以及 Projects 的 Todo、In Progress、Done 三列看板。">
+        <figcaption>图 6　一张 Issue 的一生：从 Open 到 Closed，还能放进 Projects 看板。</figcaption>
+      </figure>
+      <div class="ch-body">
+        <p>一张 Issue 由这些部分组成：<strong>标题</strong>、<strong>正文</strong>（Markdown，可贴截图）、<strong>Assignees</strong>（指派给谁）、<strong>Labels</strong>（标签分类，如 <code>bug</code>、<code>enhancement</code>、<code>good first issue</code>）、<strong>Projects</strong>（看板）和 <strong>Milestone</strong>（阶段目标）。开一个：仓库页 → Issues → New issue。</p>
+        <p>关闭有两种方式：手动点 <strong>Close as completed</strong>，或者在 PR 说明、提交信息里写 <code>Closes #12</code>、<code>Fixes #12</code>、<code>Resolves #12</code>，合并时自动关闭。Projects 则把 Issue 排成 <strong>Todo / In Progress / Done</strong> 三列看板，进度一目了然。</p>
+        <h3>记住这几点</h3>
+        <ul class="checks">
+          <li>好 Issue：标题具体、复现步骤编号、期望 vs 实际、附上截图和环境。</li>
+          <li>Labels 管分类，Assignees 管负责人，Projects 管进度。</li>
+          <li><code>Closes #编号</code> 写在 PR 里，合并那一刻 Issue 自动关闭。</li>
+        </ul>
+        <div class="note">
+          <p class="note-tag">动手试试</p>
+          <ol>
+            <li>在 <code>hello-github</code> 里开 3 个 Issue，分别贴上 <code>todo</code>、<code>bug</code>、<code>enhancement</code> 标签。</li>
+            <li>新建一个 PR，说明里写 <code>Closes #1</code>，合并后回 Issues 看它自动变成 Closed。</li>
+          </ol>
+        </div>
+        <p class="ch-more"><a href="docs/06-issue-and-projects.md">读完整章：第 6 章 · Issue 与 Projects →</a></p>
+      </div>
+    </section>
+
+    <!-- ===================== 第 7 章 ===================== -->
+    <section class="chapter" id="ch7" aria-labelledby="ch7-h" tabindex="-1" style="--chip:#FFF1E5">
+      <header class="ch-head">
+        <span class="ch-num" aria-hidden="true">07</span>
+        <div>
+          <h2 id="ch7-h">GitHub Pages：把作品放到网上</h2>
+          <p class="ch-oneline"><mark>一句话：</mark>GitHub Pages 把仓库里的静态文件（HTML、CSS、图片、JS）免费变成一个全世界都能访问的网址。</p>
+        </div>
+      </header>
+      <figure class="taped">
+        <img src="images/07-pages-publish.svg" width="960" height="560" alt="GitHub Pages 发布流程：仓库里的静态文件，在 Settings → Pages 里选择 main 和 (root) 保存，变成浏览器里可以访问的网站。">
+        <figcaption>图 7　三步开启 Pages：Settings → Pages → 选分支 → Save。</figcaption>
+      </figure>
+      <div class="ch-body">
+        <p>静态网站只由浏览器直接读取的文件组成，没有后台和数据库——个人主页、文档、简历、作品集，还有这份教程，都是静态网站。免费账号要求仓库是 <strong>Public</strong>。</p>
+        <p>开启只要三步：<strong>Settings</strong> → <strong>Pages</strong> → Source 选 <strong>Deploy from a branch</strong> → Branch 选 <code>main</code>、文件夹选 <code>/ (root)</code> → <strong>Save</strong>。等 1–2 分钟，页面顶部就会出现你的网址。仓库里必须有 <code>index.html</code> 作为首页。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>仓库名</th><th>网址</th></tr></thead>
+            <tbody>
+              <tr><td><code>hello-github</code>（普通项目）</td><td><code>https://你的用户名.github.io/hello-github/</code></td></tr>
+              <tr><td><code>你的用户名.github.io</code>（主页仓库）</td><td><code>https://你的用户名.github.io/</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>记住这几点</h3>
+        <ul class="checks">
+          <li>仓库要有 <code>index.html</code>；纯静态站点在根目录放一个空的 <code>.nojekyll</code>，跳过 Jekyll 处理。</li>
+          <li>改了没反应：等 1–2 分钟，或去 Actions 看构建状态；Pages 区分文件名大小写。</li>
+          <li>这个教程仓库本身就是例子：<code>index.html</code> + <code>images/</code> + <code>docs/</code> + <code>.nojekyll</code>。</li>
+        </ul>
+        <div class="note">
+          <p class="note-tag">动手试试</p>
+          <ol>
+            <li>给 <code>hello-github</code> 加一个 <code>index.html</code>，写个标题和自我介绍。</li>
+            <li>按上面三步开启 Pages，打开你的网址；改一行字 push 上去，刷新看看变化。</li>
+          </ol>
+        </div>
+        <p class="ch-more"><a href="docs/07-github-pages.md">读完整章：第 7 章 · GitHub Pages：把作品放到网上 →</a></p>
+      </div>
+    </section>
+
+    <!-- ===================== 第 8 章 ===================== -->
+    <section class="chapter" id="ch8" aria-labelledby="ch8-h" tabindex="-1" style="--chip:#DAFBE1">
+      <header class="ch-head">
+        <span class="ch-num" aria-hidden="true">08</span>
+        <div>
+          <h2 id="ch8-h">GitHub Actions：让重复劳动自动化</h2>
+          <p class="ch-oneline"><mark>一句话：</mark>GitHub Actions 是你写在仓库里的「自动流水线」——发生某件事（比如 push）时，自动执行一串命令。</p>
+        </div>
+      </header>
+      <figure class="taped">
+        <img src="images/08-actions-pipeline.svg" width="960" height="560" alt="GitHub Actions 工作流：git push 触发 pages.yml，依次执行 checkout、configure-pages、upload-pages-artifact、deploy-pages 四个步骤，最后部署成功。">
+        <figcaption>图 8　push 一下，工作流自动跑完四个步骤，网站就更新了。</figcaption>
+      </figure>
+      <div class="ch-body">
+        <p>一个 workflow 就是 <code>.github/workflows/</code> 目录下的一个 YAML 文件。<code>on:</code> 写触发事件（<code>push</code>、<code>pull_request</code>、<code>workflow_dispatch</code>）；<code>jobs</code> 里的每个 step 要么 <code>uses:</code> 现成的 action，要么 <code>run:</code> 一行 shell 命令。</p>
+        <p>本仓库自带的 <code>.github/workflows/pages.yml</code> 会在每次 push 到 <code>main</code> 时自动部署网站：拿到代码（checkout）→ 配置 Pages → 把根目录打包成站点文件 → 部署上线。用之前把 <strong>Settings → Pages → Source</strong> 选成 <strong>GitHub Actions</strong>。</p>
+        <pre class="term" data-tag=".github/workflows/hello.yml"><code>name: Hello Actions
+
+on: [push, workflow_dispatch]
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 打印问候
+        run: echo "你好，GitHub Actions！"</code></pre>
+        <h3>记住这几点</h3>
+        <ul class="checks">
+          <li>Workflow 放 <code>.github/workflows/*.yml</code>，由 <code>on:</code> 事件触发，job 在 <code>runs-on</code> 指定的系统里按顺序执行 steps。</li>
+          <li>自动部署 Pages 四步：checkout → configure-pages → upload-pages-artifact → deploy-pages。</li>
+          <li>日志在仓库 Actions 标签页看；密钥放 Settings → Secrets，别写进 YAML。</li>
+        </ul>
+        <div class="note">
+          <p class="note-tag">动手试试</p>
+          <ol>
+            <li>新建 <code>.github/workflows/hello.yml</code>，内容用上面的示例。</li>
+            <li>commit + push，打开 Actions 标签页，点开运行记录看日志；改一下文字再 push，看它又自动跑了一遍。</li>
+          </ol>
+        </div>
+        <p class="ch-more"><a href="docs/08-github-actions.md">读完整章：第 8 章 · GitHub Actions：让重复劳动自动化 →</a></p>
+      </div>
+    </section>
+
+    <section class="outro" aria-labelledby="outro-h" tabindex="-1">
+      <h2 id="outro-h">读完了？动手做一遍</h2>
+      <p>把这份仓库 Fork 一份，改掉 README，按第 7 章开启 GitHub Pages——你就有了属于自己的 GitHub 主页和第一个网址。卡住了，就回来看图；想深入，就打开对应章节的文字版。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="README.md">打开 README</a>
+        <a class="btn" href="docs/08-github-actions.md">再看一遍第 8 章</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <span>MIT License · 用 Markdown 和手写 SVG 写成，没有构建步骤，没有外部依赖。</span>
+    <a href="#top">回到顶部 ↑</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // reading progress bar
+    var bar = document.querySelector('.progress');
+    var ticking = false;
+    function updateProgress() {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateProgress); }
+    }, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+
+    var nav = document.querySelector('.toc-nav');
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#ch"]'));
+    var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+
+    var toc = document.querySelector('.toc');
+    function keepChipInView(a) {
+      if (toc.scrollWidth <= toc.clientWidth + 4) return;
+      var ar = a.getBoundingClientRect(), tr = toc.getBoundingClientRect();
+      var delta = (ar.left - tr.left) - (toc.clientWidth - ar.width) / 2;
+      if (Math.abs(delta) > 8) {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        toc.scrollBy({ left: delta, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+    function setCurrent(id) {
+      links.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + id) {
+          a.setAttribute('aria-current', 'true');
+          keepChipInView(a);
+        } else {
+          a.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    if (CSS.supports('scroll-target-group: auto')) {
+      var sync = function () {
+        var cur = nav.querySelector('a:target-current');
+        if (cur) setCurrent(cur.getAttribute('href').slice(1));
+      };
+      sync();
+      document.addEventListener('scrollend', sync, { passive: true });
+    } else if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) setCurrent(e.target.id); });
+      }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+      sections.forEach(function (s) { io.observe(s); });
+    }
+  })();
+</script>
+</body>
+</html>
