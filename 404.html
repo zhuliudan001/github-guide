@@ -61,13 +61,25 @@
     line-height:1.8;
   }
 </style>
-<script>location.replace('/github-guide/');</script>
+<script>
+(function () {
+  var p = location.pathname;
+  var ch = p.match(/\/docs\/(\d{2})-[^\/]*\.md$/i);
+  if (ch && +ch[1] >= 1 && +ch[1] <= 8) {
+    location.replace('/github-guide/text.html#ch' + (+ch[1]));
+  } else if (/\/README\.md$/i.test(p)) {
+    location.replace('/github-guide/text.html');
+  } else {
+    location.replace('/github-guide/');
+  }
+})();
+</script>
 </head>
 <body>
   <main class="card">
-    <h1>正在跳转到图文版…</h1>
-    <p class="lead">正在打开图文版…若未跳转，<a href="/github-guide/">点这里</a></p>
-    <p class="note">GitHub Pages 上没有这个页面——可能是旧链接，或在站点上直接访问了 Markdown 原文。已自动为你跳转到图文版首页。</p>
+    <h1>正在打开文字版…</h1>
+    <p class="lead">正在打开文字版阅读页…若未跳转，<a href="/github-guide/text.html">点这里</a></p>
+    <p class="note">GitHub Pages 上没有这个页面——可能是旧链接，或在站点上直接访问了 Markdown 原文。docs/ 下的章节会自动进入文字版的对应章节，README.md 会进入文字版目录，其余地址回到图文版首页。</p>
   </main>
 </body>
 </html>

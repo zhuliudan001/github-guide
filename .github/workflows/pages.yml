@@ -24,6 +24,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Build text version from docs
+        run: pip install --quiet markdown && python scripts/build_text.py
+
       - name: Strip raw markdown from Pages artifact
         run: rm -f README.md docs/*.md
 

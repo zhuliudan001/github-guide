@@ -57,6 +57,8 @@
   .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-family:var(--hand);font-size:21px;font-weight:700;line-height:1.2;white-space:nowrap}
   .brand svg{flex:none}
   .topbar-note{font-family:var(--hand);font-size:16px;color:var(--ink-2);white-space:nowrap}
+  .topbar-switch{font-family:var(--hand);font-size:16px;font-weight:700;line-height:1.5;white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--yellow);border:2px solid var(--ink);border-radius:var(--sketch);padding:2px 12px;box-shadow:2px 2px 0 var(--ink)}
+  .topbar-switch:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
   @media (max-width: 720px){.topbar-note{display:none}}
 
   /* layout */
@@ -205,6 +207,7 @@
       <span>GitHub 图文入门</span>
     </a>
     <span class="topbar-note">8 章 · 0 基础 · 每章 10 分钟</span>
+    <a class="topbar-switch" href="text.html">文字版 →</a>
   </div>
 </header>
 

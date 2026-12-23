@@ -8,10 +8,10 @@
 
 这份教程不假设你懂命令行、懂编程。我们只做一件事：**把 GitHub 最重要的几个概念，用图和例子讲清楚**。每章都有三样东西——一张图、一段人话、一个动手小练习。
 
-**在线阅读**：[https://zhuliudan001.github.io/github-guide/](https://zhuliudan001.github.io/github-guide/)（打开即是图文版；直接访问 README.md 等Markdown链接会自动跳转到图文版）
+**在线阅读**：[图文版](https://zhuliudan001.github.io/github-guide/) ｜ [文字版](https://zhuliudan001.github.io/github-guide/text.html)（点击 README.md 或 docs/ 下的 Markdown 链接会自动进入文字版对应章节）
 
 - 离线阅读（单页图文版）：双击根目录的 [`index.html`](index.html)
-- 文字版：就是 `docs/` 目录下的 8 个 Markdown 文件
+- 文字版：就是 `docs/` 目录下的 8 个 Markdown 文件（线上由它们生成 `text.html`）
 
 ## 目录
 
